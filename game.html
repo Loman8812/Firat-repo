@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <title>Summa-spelet</title>
+</head>
+<body>
+    <h2>Välkommen, vill du spela ett spel?</h2>
+    <button onclick="startGame('yes')">Ja</button>
+    <button onclick="startGame('no')">Nej</button>
+    <div id="game"></div>
+
+    <script>
+        function startGame(answer) {
+            const gameDiv = document.getElementById('game');
+            gameDiv.innerHTML = '';
+            if (answer === 'no') {
+                gameDiv.innerHTML = 'Aww, ok, kanske nästa gång!';
+                return;
+            }
+            if (answer === 'yes') {
+                gameDiv.innerHTML = `
+                    <p>Ge mig två tal så får du summan! Med en twist...</p>
+                    <input id="num1" type="number" placeholder="Första talet">
+                    <input id="num2" type="number" placeholder="Andra talet">
+                    <button onclick="getSum()">Räkna ut summan</button>
+                    <div id="result"></div>
+                `;
+            }
+        }
+
+        function getSum() {
+            const n1 = parseInt(document.getElementById('num1').value, 10);
+            const n2 = parseInt(document.getElementById('num2').value, 10);
+            let sum = n1 + n2;
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = `Summan är: ${sum}<br>`;
+            if (sum < 15) {
+                resultDiv.innerHTML += `
+                    Summan är mindre än 15! Ge mig ett tal till:
+                    <input id="num3" type="number" placeholder="Tredje talet">
+                    <button onclick="addThird(${sum})">Lägg till</button>
+                `;
+            }
+        }
+
+        function addThird(currentSum) {
+            const n3 = parseInt(document.getElementById('num3').value, 10);
+            let newSum = currentSum + n3;
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = `Den nya summan är: ${newSum}<br>`;
+            if (newSum < 15) {
+                resultDiv.innerHTML += 'Aww, summan är fortfarande mindre än 15, tack för din tid!';
+            }
+        }
+    </script>
+</body>
+</html>
