@@ -25,3 +25,5 @@ if sum < 15:
     print('aww, sum is less than 15, thank you for your time! ')
     exit()
 
+# it is over goodbye
+
